@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.addtocart" template="Sembricks_SingleQty::product/view/addtocart.phtml">
+            <arguments>
+                <argument name="single_qty_view_model" xsi:type="object">Sembricks\SingleQty\ViewModel\SingleQty</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="product.info.addtocart.additional" template="Sembricks_SingleQty::product/view/addtocart.phtml">
+            <arguments>
+                <argument name="single_qty_view_model" xsi:type="object">Sembricks\SingleQty\ViewModel\SingleQty</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

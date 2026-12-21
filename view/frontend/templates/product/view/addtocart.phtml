@@ -1,0 +1,49 @@
+<?php
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ *
+ * Add to cart without a visible quantity field; quantity is always 1.
+ * When the module is disabled for the store view, the regular Magento_Catalog template is rendered instead
+ * (including any override of it in the active theme).
+ *
+ * @var \Magento\Catalog\Block\Product\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Sembricks\SingleQty\ViewModel\SingleQty|null $singleQty */
+$singleQty = $block->getData('single_qty_view_model');
+if (!$singleQty || !$singleQty->isEnabled()):
+    $coreTemplate = $block->getTemplateFile('Magento_Catalog::product/view/addtocart.phtml');
+    ?>
+    <?= /* @noEscape */ $block->fetchView($coreTemplate) ?>
+    <?php
+    return;
+endif;
+
+$_product = $block->getProduct();
+$buttonTitle = __('Add to Cart');
+?>
+<?php if ($_product->isSaleable()): ?>
+<div class="box-tocart sembricks-single-qty-tocart">
+    <div class="fieldset">
+        <input type="hidden" name="qty" id="qty" value="1"/>
+        <div class="actions">
+            <button type="submit"
+                    title="<?= $escaper->escapeHtmlAttr($buttonTitle) ?>"
+                    class="action primary tocart"
+                    id="product-addtocart-button" disabled>
+                <span><?= $escaper->escapeHtml($buttonTitle) ?></span>
+            </button>
+            <?= $block->getChildHtml('', true) ?>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+<script type="text/x-magento-init">
+    {
+        "#product_addtocart_form": {
+            "Magento_Catalog/js/validate-product": {}
+        }
+    }
+</script>

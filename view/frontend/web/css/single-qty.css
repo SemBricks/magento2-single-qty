@@ -1,0 +1,18 @@
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ *
+ * Sembricks_SingleQty: quantity is always 1, so no quantity inputs on the storefront.
+ * Everything is scoped to the body class that is only added while the module is enabled.
+ */
+
+/* product page (safety net next to the module template) */
+.sembricks-single-qty.catalog-product-view .box-tocart .field.qty { display: none !important; }
+
+/* cart page: a plain "1" instead of the input, no "Update Shopping Cart" button */
+.sembricks-single-qty.checkout-cart-index .cart.item .col.qty .control.qty input.qty { display: none !important; }
+.sembricks-single-qty.checkout-cart-index .cart.item .col.qty .control.qty::before { content: "1"; display: inline-block; padding-top: 6px; }
+.sembricks-single-qty.checkout-cart-index .cart.main.actions .action.update { display: none !important; }
+
+/* minicart: no quantity field or update button */
+.sembricks-single-qty .minicart-items .product-item-details .details-qty { display: none !important; }
