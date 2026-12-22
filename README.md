@@ -22,7 +22,6 @@ Orders created in the admin are not affected, so staff can still sell multiple p
 ### Composer (recommended)
 
 ```bash
-composer config repositories.sembricks-single-qty vcs https://github.com/SemBricks/magento2-single-qty
 composer require sembricks/module-single-qty
 bin/magento module:enable Sembricks_SingleQty
 bin/magento setup:upgrade
